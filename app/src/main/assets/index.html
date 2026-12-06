@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My study — HSC Pro</title><style>
+:root{--bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--pri:#4f46e5;--sec:#059669;--amb:#d97706;--rose:#e11d48}
+body.dark{--bg:#0b1120;--card:#131c31;--card2:#1a2642;--border:#263659;--text:#f8fafc;--muted:#94a3b8;--pri:#06b6d4;--sec:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:14px 14px 86px;background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:20px 20px}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+h1{font-size:19px;font-weight:800}.sub{font-size:11.5px;color:var(--muted)}.pill{background:var(--card);border:1px solid var(--border);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.exam-banner{background:linear-gradient(135deg,#eef2ff,#ecfdf5);border:1px solid #c7d2fe;color:#1e1b4b;border-radius:16px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+body.dark .exam-banner{background:linear-gradient(135deg,#1e1b4b,#064e3b);border-color:#312e81;color:#f8fafc}
+.days-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.days-bar::-webkit-scrollbar{display:none}
+.day-btn{padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+.day-btn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.clock{font-size:28px;font-weight:900;color:var(--pri)}.btn{padding:10px 14px;border:none;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;font-size:13px}
+.btn-sec{padding:8px 12px;border-radius:11px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:600}
+.btn-del{padding:7px 10px;border-radius:10px;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.3);color:var(--rose);font-size:12px;font-weight:600}
+.prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:6px}.prog-in{height:100%;background:var(--sec);transition:width .3s}
+.rcard{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--pri);border-radius:14px;padding:13px;margin-bottom:9px}
+.rcard.done{opacity:.65;border-left-color:var(--sec)}.rtop{display:flex;gap:10px;align-items:flex-start}
+.chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--pri);background:transparent;color:#fff;font-weight:900;flex-shrink:0}
+.chk.on{background:var(--sec);border-color:var(--sec)}.inp,select,textarea{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;margin:4px 0 10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px;z-index:40}
+.nb{background:transparent;border:none;color:var(--muted);font-size:11px;font-weight:700;padding:5px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb.on{color:var(--pri);background:var(--card2)}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal-bg.open{display:flex}.modal{width:100%;max-width:400px;background:var(--card);border-radius:22px;padding:20px;text-align:center}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:12px;font-weight:700;display:none;z-index:99}
+.hidden{display:none!important}
+</style></head><body>
+<div class="hdr"><div class="brand"><div class="logo">M</div><div><h1>My study</h1><div class="sub">HSC স্মার্ট নোটবুক রুটিন</div></div></div>
+<div style="display:flex;gap:6px;align-items:center"><div class="pill">🔥<span id="hStr">1</span> &bull; ⭐<span id="hXp">0</span></div><button id="tBtn" class="btn-sec">🌓</button></div></div>
+
+<div id="tabToday">
+  <div id="examBanner" class="exam-banner"><div><div style="font-size:11px;font-weight:700;opacity:.8">আসন্ন পরীক্ষা</div><div id="exTitle" style="font-size:14px;font-weight:800">HSC প্রস্তুতি</div></div><div id="exDays" style="font-size:18px;font-weight:900">-- দিন</div></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div id="clock" class="clock">00:00:00</div><div id="dateTxt" class="sub">...</div></div>
+      <div style="text-align:right"><div style="font-size:11px;color:var(--muted)">ফোকাস টাইমার</div><div id="pomoTxt" style="font-size:24px;font-weight:900">25:00</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px;align-items:center">
+      <select id="pomoSubj" style="margin:0;flex:1"><option>পদার্থবিজ্ঞান</option><option>রসায়ন</option><option>উচ্চতর গণিত</option><option>জীববিজ্ঞান</option><option>ICT</option><option>বাংলা</option><option>ইংরেজি</option></select>
+      <button id="pStart" class="btn">শুরু</button><button id="pReset" class="btn-sec">রিসেট</button>
+    </div>
+    <div id="nextCd" class="sub" style="margin-top:10px;font-weight:600">পরবর্তী কাজ: --</div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px"><span>আজকের অগ্রগতি</span><span id="pTxt">0/0 (0%)</span></div>
+    <div class="prog"><div id="pBar" class="prog-in" style="width:0%"></div></div>
+  </div>
+  <div class="days-bar" id="daysBar"></div>
+  <div id="rList"></div>
+</div>
+
+<div id="tabForm" class="hidden"><div class="card">
+  <h3 id="fHead" style="margin-bottom:10px">নতুন রুটিন যোগ করুন</h3>
+  <label class="sub">শিরোনাম</label><input id="fTitle" class="inp" placeholder="যেমন: পদার্থবিজ্ঞান ২য় পত্র">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div><label class="sub">সময়</label><input id="fTime" type="time" class="inp" value="08:00"></div>
+    <div><label class="sub">দিন</label><select id="fDay"><option value="all">প্রতিদিন</option><option value="6">শনিবার</option><option value="0">রবিবার</option><option value="1">সোমবার</option><option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option><option value="5">শুক্রবার</option></select></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div><label class="sub">বিষয়/ক্যাটাগরি</label><select id="fCat"><option value="study">পড়াশোনা</option><option value="work">দৈনন্দিন কাজ</option><option value="play">বিনোদন/খেলা</option><option value="rest">বিশ্রাম</option></select></div>
+    <div style="padding-top:22px"><label><input id="fPhoneTone" type="checkbox" checked> ফোনের রিংটোনে এলার্ম</label></div>
+  </div>
+  <label class="sub">নোট</label><textarea id="fNote" rows="2" placeholder="অধ্যায় বা টপিক..."></textarea>
+  <label class="sub">সাব-টাস্ক (প্রতি লাইনে ১টি)</label><textarea id="fSubs" rows="2"></textarea>
+  <button id="saveBtn" class="btn" style="width:100%">রুটিন সেভ করুন</button>
+</div></div>
+
+<div id="tabStats" class="hidden">
+  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">HSC পরীক্ষার কাউন্টডাউন যোগ করুন</h3>
+    <div style="display:flex;gap:6px"><input id="exNameInp" class="inp" placeholder="বিষয় (যেমন: HSC পদার্থবিজ্ঞান)" style="margin:0;flex:1"><input id="exDateInp" type="date" class="inp" style="margin:0;width:135px"><button id="exAddBtn" class="btn">যোগ</button></div>
+    <div id="exList" style="margin-top:10px"></div>
+  </div>
+  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">বিষয়ভিত্তিক পড়ার সময় ও টার্গেট</h3><div id="subjStats"></div></div>
+  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">৭ দিনের অগ্রগতি</h3><div id="wChart" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:110px;align-items:end;text-align:center"></div></div>
+</div>
+
+<div id="tabSet" class="hidden">
+  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">HSC রুটিন টেমপ্লেট</h3>
+    <button class="btn-sec" data-tpl="hsc_sci" style="width:100%;text-align:left;margin-bottom:6px">🧪 <strong>HSC বিজ্ঞান বিভাগ</strong> — পদার্থ, রসায়ন, গণিত, জীব ও ICT</button>
+    <button class="btn-sec" data-tpl="hsc_exam" style="width:100%;text-align:left">🎯 <strong>HSC পরীক্ষার চূড়ান্ত প্রস্তুতি</strong> — মডেল টেস্ট ও রিভিশন</button>
+  </div>
+  <div class="card"><h3 style="font-size:15px;margin-bottom:8px">এলার্ম রিংটোন ও রিমাইন্ডার</h3>
+    <div id="rtName" class="sub" style="margin-bottom:8px">বর্তমান রিংটোন: ফোনের ডিফল্ট এলার্ম</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><button id="pickRtBtn" class="btn" style="flex:1">ফোনের রিংটোন বাছাই</button><button id="testRtBtn" class="btn-sec">টেস্ট করুন</button></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="restChk" type="checkbox" checked> পড়া শেষে পানি ও চোখের বিশ্রাম রিমাইন্ডার</label>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" data-n="Today"><span>📅</span><span>আজকের</span></button>
+  <button class="nb" data-n="Form"><span>➕</span><span>নতুন যোগ</span></button>
+  <button class="nb" data-n="Stats"><span>📊</span><span>রিপোর্ট</span></button>
+  <button class="nb" data-n="Set"><span>⚙️</span><span>সেটিংস</span></button>
+</nav>
+
+<div id="restModal" class="modal-bg"><div class="modal">
+  <div style="font-size:40px;margin-bottom:8px">💧👀</div>
+  <h3 style="margin-bottom:6px">দারুণ! ফোকাস সেশন সম্পন্ন (+25 XP)</h3>
+  <p class="sub" style="margin-bottom:16px">চোখের বিশ্রামের জন্য ২০ সেকেন্ড দূরে তাকান এবং ১ গ্লাস পানি পান করুন।</p>
+  <button id="restOkBtn" class="btn" style="width:100%">ঠিক আছে</button>
+</div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const DAYS=['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
+const SUBJS=['পদার্থবিজ্ঞান','রসায়ন','উচ্চতর গণিত','জীববিজ্ঞান','ICT','বাংলা','ইংরেজি'];
+const TPLS={
+  hsc_sci:[
+    {title:'পদার্থবিজ্ঞান ১ম/২য় পত্র',time:'06:30',day:'all',cat:'study',note:'গাণিতিক সমস্যা সমাধান'},
+    {title:'রসায়ন ও জৈব রসায়ন',time:'09:00',day:'all',cat:'study',note:'বিক্রিয়া ও নোট রিভিশন'},
+    {title:'কলেজ / ক্লাস ও বিশ্রাম',time:'13:30',day:'all',cat:'rest',note:'খাবার ও বিশ্রাম'},
+    {title:'উচ্চতর গণিত প্র্যাকটিস',time:'17:30',day:'all',cat:'study',note:'বোর্ড প্রশ্ন অনুশীলন'},
+    {title:'জীববিজ্ঞান / ICT ও ইংরেজি',time:'20:30',day:'all',cat:'study',note:'চিত্র ও প্র্যাকটিস'}
+  ],
+  hsc_exam:[
+    {title:'মডেল টেস্ট (ঘড়ি ধরে)',time:'06:00',day:'all',cat:'study',note:'MCQ ও সৃজনশীল'},
+    {title:'ভুল প্রশ্ন বিশ্লেষণ ও নোট',time:'10:00',day:'all',cat:'study',note:'দুর্বল টপিক দেখা'},
+    {title:'বিগত বোর্ড প্রশ্ন সমাধান',time:'18:00',day:'all',cat:'study',note:'সময় বণ্টন অনুশীলন'}
+  ]
+};
+function load(){
+  let raw=''; try{if(window.StudyBridge)raw=StudyBridge.loadData();}catch(e){}
+  if(!raw)try{raw=localStorage.getItem('mystudy_hsc')||'';}catch(e){}
+  if(raw)try{return JSON.parse(raw);}catch(e){}
+  return{dark:false,xp:0,streak:1,restOn:true,rtName:'ফোনের ডিফল্ট এলার্ম',subjMins:{},exams:[{id:'e1',title:'HSC ফাইনাল প্রস্তুতি',date:new Date(Date.now()+45*864e5).toISOString().slice(0,10)}],history:{},routines:TPLS.hsc_sci.map((r,i)=>({id:'r'+i,...r,alarmOn:true,done:false,phoneTone:true,subs:[]}))};
+}
+let S=load(), selDay=String(new Date().getDay()), editId=null, pSec=1500, pInt=null;
+function save(){
+  const d=new Date(), k=d.toISOString().slice(0,10);
+  S.history[k]={done:S.routines.filter(r=>r.done).length,total:S.routines.length||1};
+  const j=JSON.stringify(S);
+  try{localStorage.setItem('mystudy_hsc',j);}catch(e){}
+  try{if(window.StudyBridge)StudyBridge.saveData(j);}catch(e){}
+}
+function toast(m){toastEl=document.getElementById('toast');toastEl.textContent=m;toastEl.style.display='block';setTimeout(()=>toastEl.style.display='none',2200);}
+window.onRingtonePicked=n=>{S.rtName=n;save();rtName.textContent='বর্তমান রিংটোন: '+n;toast('রিংটোন সেট হয়েছে!');};
+
+function syncAlarms(){
+  if(!window.StudyBridge)return;
+  S.routines.forEach(r=>{
+    if(r.alarmOn && !r.done && (r.day==='all'||r.day===String(new Date().getDay()))) StudyBridge.scheduleAlarm(r.id,r.title,r.time,r.phoneTone!==false);
+    else StudyBridge.cancelAlarm(r.id);
+  });
+}
+
+function render(){
+  document.body.classList.toggle('dark',!!S.dark);
+  hStr.textContent=S.streak; hXp.textContent=S.xp; rtName.textContent='বর্তমান রিংটোন: '+(S.rtName||'ফোনের ডিফল্ট এলার্ম');
+  restChk.checked=S.restOn!==false;
+
+  // Exam countdown
+  const ex=(S.exams||[]).map(x=>({...x,diff:Math.ceil((new Date(x.date)-new Date())/864e5)})).filter(x=>x.diff>=0).sort((a,b)=>a.diff-b.diff)[0];
+  if(ex){exTitle.textContent=ex.title;exDays.textContent=ex.diff+' দিন';}else{exTitle.textContent='কোনো পরীক্ষা যোগ করা নেই';exDays.textContent='--';}
+
+  // Days bar
+  daysBar.innerHTML=[6,0,1,2,3,4,5].map(d=>`<button class="day-btn ${selDay===String(d)?'on':''}" onclick="selDay='${d}';render()">${DAYS[d]}</button>`).join('');
+
+  const list=S.routines.filter(r=>r.day==='all'||r.day===selDay).sort((a,b)=>a.time.localeCompare(b.time));
+  const dn=list.filter(r=>r.done).length, pct=list.length?Math.round(dn*100/list.length):0;
+  pTxt.textContent=`${dn}/${list.length} (${pct}%)`; pBar.style.width=pct+'%';
+  rList.innerHTML=list.map(r=>`<div class="rcard ${r.done?'done':''}">
+    <div class="rtop"><button class="chk ${r.done?'on':''}" onclick="tog('${r.id}')">${r.done?'✓':''}</button>
+    <div style="flex:1"><div style="font-weight:700;font-size:15px">${r.title}</div>
+    <div class="sub">🕒 ${r.time} • ${r.day==='all'?'প্রতিদিন':DAYS[Number(r.day)]+'বার'} ${r.note?'• '+r.note:''}</div></div></div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <button class="btn-sec" onclick="togAl('${r.id}')">${r.alarmOn?'🔔 এলার্ম':'🔕 বন্ধ'}</button>
+      <button class="btn-sec" onclick="ed('${r.id}')">✏️ এডিট</button>
+      <button class="btn-del" onclick="del('${r.id}')">মুছুন</button>
+    </div></div>`).join('')||'<div class="card">এই দিনের কোনো রুটিন নেই</div>';
+
+  // Stats
+  exList.innerHTML=(S.exams||[]).map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${x.title} (${x.date})</span><button class="btn-del" onclick="delEx('${x.id}')">মুছুন</button></div>`).join('');
+  subjStats.innerHTML=SUBJS.map(s=>{const m=S.subjMins[s]||0;const pc=Math.min(100,Math.round(m*100/120));return`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${s} (${m} মি./১২০ মি.)</span><button class="btn-sec" style="padding:2px 8px;font-size:11px" onclick="addSubj('${s}',30)">+৩০ মি.</button></div><div class="prog"><div class="prog-in" style="width:${pc}%"></div></div></div>`;}).join('');
+  wChart.innerHTML=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);const h=S.history[k]||{done:0,total:1};const p=Math.round(h.done*100/(h.total||1));return`<div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="font-size:10px">${p}%</div><div style="background:var(--pri);border-radius:6px;height:${Math.max(8,p)}%"></div><div style="font-size:10px;color:var(--muted)">${DAYS[d.getDay()]}</div></div>`;}).join('');
+}
+
+window.tog=id=>{const r=S.routines.find(x=>x.id===id);if(r){r.done=!r.done;S.xp=Math.max(0,S.xp+(r.done?15:-15));save();syncAlarms();render();}};
+window.togAl=id=>{const r=S.routines.find(x=>x.id===id);if(r){r.alarmOn=!r.alarmOn;save();syncAlarms();render();}};
+window.del=id=>{S.routines=S.routines.filter(x=>x.id!==id);if(window.StudyBridge)StudyBridge.cancelAlarm(id);save();render();};
+window.ed=id=>{const r=S.routines.find(x=>x.id===id);if(!r)return;editId=id;fHead.textContent='রুটিন এডিট';fTitle.value=r.title;fTime.value=r.time;fDay.value=r.day||'all';fCat.value=r.cat;fNote.value=r.note||'';sw('Form');};
+window.delEx=id=>{S.exams=S.exams.filter(x=>x.id!==id);save();render();};
+window.addSubj=(s,m)=>{S.subjMins[s]=(S.subjMins[s]||0)+m;S.xp+=10;save();render();toast(s+' +'+m+' মি. যোগ হয়েছে');};
+
+function sw(n){['Today','Form','Stats','Set'].forEach(t=>document.getElementById('tab'+t).classList.toggle('hidden',t!==n));document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.n===n));}
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>sw(b.dataset.n));
+tBtn.onclick=()=>{S.dark=!S.dark;save();render();};
+saveBtn.onclick=()=>{
+  if(!fTitle.value.trim())return toast('শিরোনাম লিখুন');
+  const o={id:editId||'r'+Date.now(),title:fTitle.value.trim(),time:fTime.value,day:fDay.value,cat:fCat.value,phoneTone:fPhoneTone.checked,alarmOn:true,done:false,note:fNote.value.trim(),subs:[]};
+  S.routines=editId?S.routines.map(x=>x.id===editId?o:x):[...S.routines,o];
+  editId=null;fHead.textContent='নতুন রুটিন যোগ করুন';fTitle.value='';fNote.value='';save();syncAlarms();render();sw('Today');toast('রুটিন সেভ হয়েছে!');
+};
+exAddBtn.onclick=()=>{if(!exNameInp.value.trim()||!exDateInp.value)return;S.exams.push({id:'e'+Date.now(),title:exNameInp.value.trim(),date:exDateInp.value});exNameInp.value='';save();render();};
+document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{S.routines=TPLS[b.dataset.tpl].map((r,i)=>({id:'r'+Date.now()+i,...r,alarmOn:true,done:false,phoneTone:true,subs:[]}));save();syncAlarms();render();sw('Today');toast('টেমপ্লেট লোড হয়েছে!');});
+pickRtBtn.onclick=()=>{if(window.StudyBridge)StudyBridge.pickRingtone();};
+testRtBtn.onclick=()=>{if(window.StudyBridge)StudyBridge.testPhoneAlarm();};
+restChk.onchange=()=>{S.restOn=restChk.checked;save();};
+restOkBtn.onclick=()=>restModal.classList.remove('open');
+
+pStart.onclick=()=>{if(pInt){clearInterval(pInt);pInt=null;pStart.textContent='শুরু';return;}pStart.textContent='বিরতি';pInt=setInterval(()=>{pSec--;const m=String(Math.floor(pSec/60)).padStart(2,'0'),s=String(pSec%60).padStart(2,'0');pomoTxt.textContent=`${m}:${s}`;if(pSec<=0){clearInterval(pInt);pInt=null;pSec=1500;pomoTxt.textContent='25:00';pStart.textContent='শুরু';const sj=pomoSubj.value;S.subjMins[sj]=(S.subjMins[sj]||0)+25;S.xp+=25;save();render();if(S.restOn!==false)restModal.classList.add('open');}},1000);};
+pReset.onclick=()=>{clearInterval(pInt);pInt=null;pSec=1500;pomoTxt.textContent='25:00';pStart.textContent='শুরু';};
+
+setInterval(()=>{const n=new Date();clock.textContent=n.toTimeString().slice(0,8);dateTxt.textContent=n.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});const nm=n.getHours()*60+n.getMinutes();const up=S.routines.filter(r=>!r.done&&(r.day==='all'||r.day===String(n.getDay()))).map(r=>{const[h,m]=r.time.split(':').map(Number);return{...r,m:h*60+m};}).filter(x=>x.m>=nm).sort((a,b)=>a.m-b.m)[0];nextCd.textContent=up?`পরবর্তী: ${up.title} (${up.time})`:'পরবর্তী কাজ: আজকের সব শেষ';},1000);
+render();syncAlarms();
+</script></body></html>
